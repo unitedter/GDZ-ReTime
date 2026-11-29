@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDZ ReTime</title>
+  <style>
+    :root {
+      --bg: #08090b;
+      --panel: #101216;
+      --panel-2: #16191f;
+      --panel-hover: #1d2129;
+      --line: #232832;
+      --line-strong: #343b49;
+      --text: #f3f5f8;
+      --muted: #8b93a5;
+      --accent: #ffffff;
+      --accent-ink: #08090b;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.06), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      background: rgba(16, 18, 22, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel-2);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    select:hover,
+    input:hover,
+    textarea:hover {
+      border-color: var(--line-strong);
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--text);
+      background: var(--panel-hover);
+    }
+
+    input[readonly] {
+      color: var(--muted);
+      cursor: default;
+    }
+
+    .section-row {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--panel-hover);
+      border-color: var(--line-strong);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+    }
+
+    .solution-text {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .images-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .images-grid img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #0c0e12;
+      display: block;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.warn {
+      color: var(--warn);
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    details summary:hover {
+      color: var(--text);
+    }
+
+    textarea {
+      margin-top: 12px;
+      min-height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">RT</div>
+        <div>
+          <h1 class="brand-title">GDZ ReTime</h1>
+          <p class="brand-sub">Навигатор решений по классу, предмету, номеру, странице, году и варианту</p>
+        </div>
+      </div>
+      <span class="badge">GitHub Pages</span>
+    </header>
+
+    <section class="card">
+      <div class="grid-controls">
+        <label>
+          Класс
+          <select id="gradeSel"></select>
+        </label>
+        <label>
+          Предмет
+          <select id="subjectSel"></select>
+        </label>
+        <label>
+          Учебник
+          <select id="bookSel"></select>
+        </label>
+        <label>
+          Номер задания
+          <select id="taskSel"></select>
+        </label>
+        <label>
+          Страница
+          <input id="pageInput" type="text" readonly />
+        </label>
+        <label>
+          Год издания
+          <select id="yearSel"></select>
+        </label>
+      </div>
+
+      <div class="section-row">
+        <div class="variants" id="variantBar"></div>
+        <div class="nav-actions">
+          <button id="prevTaskBtn" type="button">← №</button>
+          <button id="nextTaskBtn" type="button">№ →</button>
+        </div>
+      </div>
+
+      <div class="solution-text" id="solutionText">Загрузка решений...</div>
+      <div class="images-grid" id="solutionImgs"></div>
+
+      <div class="section-row">
+        <span class="status" id="statusText">Инициализация...</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Редактор и импорт базы (JSON)</summary>
+        <textarea id="jsonEditor" spellcheck="false"></textarea>
+        <div class="nav-actions" style="margin-top: 12px;">
+          <button class="primary" id="applyJsonBtn" type="button">Применить JSON</button>
+          <button id="copyJsonBtn" type="button">Копировать JSON</button>
+          <button id="resetJsonBtn" type="button">Сбросить к data/solutions.json</button>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    const SUBJECT_LABELS = {
+      algebra: "Алгебра",
+      geometry: "Геометрия",
+      matematika: "Математика",
+      "russkii-yazyk": "Русский язык",
+      "angliiskii-yazyk": "Английский язык",
+      fizika: "Физика",
+      khimiya: "Химия",
+      biologiya: "Биология",
+      istoriya: "История",
+      informatika: "Информатика"
+    };
+
+    const FALLBACK_DB = {
+      "8": {
+        algebra: {
+          makarychev: {
+            title: "Алгебра. 8 класс. Макарычев",
+            tasks: {
+              "1": {
+                page: "5",
+                editions: {
+                  "2023": [
+                    {
+                      variant: "Решение 1",
+                      text: "№ 1. Пример разбора задания (издание 2023, вариант 1).",
+                      images: []
+                    },
+                    {
+                      variant: "Решение 2",
+                      text: "№ 1. Альтернативный вариант оформления (издание 2023, вариант 2).",
+                      images: []
+                    }
+                  ],
+                  "2019-2022": [
+                    {
+                      variant: "Решение 1",
+                      text: "№ 1. Вариант для издания 2019–2022.",
+                      images: []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    };
+
+    let db = FALLBACK_DB;
+    let activeVariantIdx = 0;
+
+    const gradeSel = document.getElementById("gradeSel");
+    const subjectSel = document.getElementById("subjectSel");
+    const bookSel = document.getElementById("bookSel");
+    const taskSel = document.getElementById("taskSel");
+    const pageInput = document.getElementById("pageInput");
+    const yearSel = document.getElementById("yearSel");
+    const variantBar = document.getElementById("variantBar");
+    const solutionText = document.getElementById("solutionText");
+    const solutionImgs = document.getElementById("solutionImgs");
+    const statusText = document.getElementById("statusText");
+    const jsonEditor = document.getElementById("jsonEditor");
+
+    function setStatus(msg, type = "") {
+      statusText.textContent = msg;
+      statusText.className = type ? `status ${type}` : "status";
+    }
+
+    function fillSelect(select, entries, preferred) {
+      select.innerHTML = "";
+      entries.forEach(([val, label]) => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = label;
+        select.appendChild(opt);
+      });
+      if (preferred && entries.some(([v]) => v === preferred)) {
+        select.value = preferred;
+      }
+    }
+
+    function syncGrades(keep = {}) {
+      const grades = Object.keys(db).sort((a, b) => Number(a) - Number(b));
+      fillSelect(gradeSel, grades.map((g) => [g, `${g} класс`]), keep.grade);
+      syncSubjects(keep);
+    }
+
+    function syncSubjects(keep = {}) {
+      const subjObj = db[gradeSel.value] || {};
+      const keys = Object.keys(subjObj);
+      fillSelect(subjectSel, keys.map((k) => [k, SUBJECT_LABELS[k] || k]), keep.subject);
+      syncBooks(keep);
+    }
+
+    function syncBooks(keep = {}) {
+      const booksObj = (db[gradeSel.value] || {})[subjectSel.value] || {};
+      const keys = Object.keys(booksObj);
+      fillSelect(bookSel, keys.map((k) => [k, booksObj[k].title || k]), keep.book);
+      syncTasks(keep);
+    }
+
+    function syncTasks(keep = {}) {
+      const bookObj = ((db[gradeSel.value] || {})[subjectSel.value] || {})[bookSel.value] || {};
+      const tasksObj = bookObj.tasks || {};
+      const keys = Object.keys(tasksObj).sort((a, b) => a.localeCompare(b, "ru", { numeric: true }));
+      fillSelect(taskSel, keys.map((k) => [k, `№ ${k}`]), keep.task);
+      syncEditions(keep);
+    }
+
+    function syncEditions(keep = {}) {
+      const bookObj = ((db[gradeSel.value] || {})[subjectSel.value] || {})[bookSel.value] || {};
+      const taskObj = (bookObj.tasks || {})[taskSel.value] || { page: "—", editions: {} };
+      pageInput.value = taskObj.page || "—";
+      const years = Object.keys(taskObj.editions || {});
+      fillSelect(yearSel, years.map((y) => [y, `Год: ${y}`]), keep.year);
+      activeVariantIdx = 0;
+      renderSolution();
+    }
+
+    function renderSolution() {
+      const bookObj = ((db[gradeSel.value] || {})[subjectSel.value] || {})[bookSel.value] || {};
+      const taskObj = (bookObj.tasks || {})[taskSel.value] || {};
+      const variants = (taskObj.editions || {})[yearSel.value] || [];
+
+      variantBar.innerHTML = "";
+      variants.forEach((v, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = idx === activeVariantIdx ? "chip active" : "chip";
+        chip.textContent = v.variant || `Вариант ${idx + 1}`;
+        chip.addEventListener("click", () => {
+          activeVariantIdx = idx;
+          renderSolution();
+        });
+        variantBar.appendChild(chip);
+      });
+
+      const current = variants[activeVariantIdx];
+      solutionImgs.innerHTML = "";
+
+      if (!current) {
+        solutionText.textContent = "Для выбранного года и варианта решение пока не добавлено.";
+        return;
+      }
+
+      solutionText.textContent = current.text || "";
+      (current.images || []).forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = current.variant || "Решение";
+        img.loading = "lazy";
+        solutionImgs.appendChild(img);
+      });
+    }
+
+    gradeSel.addEventListener("change", () => syncGrades({ grade: gradeSel.value }));
+    subjectSel.addEventListener("change", () => syncSubjects({ grade: gradeSel.value, subject: subjectSel.value }));
+    bookSel.addEventListener("change", () => syncBooks({ grade: gradeSel.value, subject: subjectSel.value, book: bookSel.value }));
+    taskSel.addEventListener("change", () => syncEditions({ grade: gradeSel.value, subject: subjectSel.value, book: bookSel.value, task: taskSel.value }));
+    yearSel.addEventListener("change", () => {
+      activeVariantIdx = 0;
+      renderSolution();
+    });
+
+    function stepTask(delta) {
+      const nextIdx = taskSel.selectedIndex + delta;
+      if (nextIdx >= 0 && nextIdx < taskSel.options.length) {
+        taskSel.selectedIndex = nextIdx;
+        syncEditions({
+          grade: gradeSel.value,
+          subject: subjectSel.value,
+          book: bookSel.value,
+          task: taskSel.value
+        });
+      }
+    }
+
+    document.getElementById("prevTaskBtn").addEventListener("click", () => stepTask(-1));
+    document.getElementById("nextTaskBtn").addEventListener("click", () => stepTask(1));
+
+    document.getElementById("applyJsonBtn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonEditor.value);
+        db = parsed;
+        localStorage.setItem("gdz_retime_db", JSON.stringify(parsed));
+        syncGrades();
+        setStatus("JSON применён и сохранён локально", "ok");
+      } catch (err) {
+        setStatus(`Ошибка JSON: ${err.message}`, "warn");
+      }
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(jsonEditor.value);
+        setStatus("JSON скопирован в буфер обмена", "ok");
+      } catch {
+        setStatus("Не удалось скопировать JSON", "warn");
+      }
+    });
+
+    document.getElementById("resetJsonBtn").addEventListener("click", () => {
+      localStorage.removeItem("gdz_retime_db");
+      loadData(true);
+    });
+
+    async function loadData(ignoreCache = false) {
+      const cached = !ignoreCache && localStorage.getItem("gdz_retime_db");
+      if (cached) {
+        db = JSON.parse(cached);
+        jsonEditor.value = JSON.stringify(db, null, 2);
+        syncGrades();
+        setStatus("Загружено из кэша браузера", "ok");
+        return;
+      }
+
+      try {
+        const res = await fetch("./data/solutions.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        db = await res.json();
+        jsonEditor.value = JSON.stringify(db, null, 2);
+        syncGrades();
+        setStatus("Загружено из ./data/solutions.json", "ok");
+      } catch {
+        db = FALLBACK_DB;
+        jsonEditor.value = JSON.stringify(db, null, 2);
+        syncGrades();
+        setStatus("Используется встроенная демо-база", "warn");
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
